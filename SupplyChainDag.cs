@@ -258,4 +258,38 @@ namespace SupplyChainProject
         }
     }
 }
-﻿
+SupplyChainDag dag = new SupplyChainDag();
+
+// Add nodes
+dag.AddNode("R1", "Raw Materials", NodeType.RawMaterial);
+dag.AddNode("F1", "Factory", NodeType.Product);
+dag.AddNode("W1", "Main Warehouse", NodeType.Warehouse);
+dag.AddNode("S1", "City Store", NodeType.Store);
+dag.AddNode("P1", "Final Product", NodeType.Product);
+
+// Connect nodes
+dag.AddEdge("R1", "F1");
+dag.AddEdge("F1", "P1");
+dag.AddEdge("P1", "W1");
+dag.AddEdge("W1", "S1");
+
+// Test TraceOrigin
+List<SupplyNode> origin = dag.TraceOrigin("S1");
+
+foreach (SupplyNode node in origin)
+{
+    Console.WriteLine(node);
+}
+
+// Test GetDescendants
+List<SupplyNode> descendants = dag.GetDescendants("R1");
+
+foreach (SupplyNode node in descendants)
+{
+    Console.WriteLine(node);
+}
+
+// Test cycle prevention
+bool result = dag.AddEdge("S1", "R1");
+
+Console.WriteLine("Cycle allowed: " + result);﻿
